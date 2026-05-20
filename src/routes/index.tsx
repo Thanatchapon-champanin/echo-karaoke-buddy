@@ -147,24 +147,38 @@ function Index() {
                 i !== lines.length - 1 ? "border-b border-slate-200" : ""
               }`}
             >
-              <div className="flex-1 space-y-1">
-                <input
+              <div className="min-w-0 flex-1 space-y-1">
+                <textarea
                   value={line.text}
+                  rows={1}
                   onChange={(e) => {
                     const v = e.target.value.replace(/[^a-zA-Z\s'-]/g, "");
                     updateLine(line.id, { text: v, karaoke: toKaraoke(v, line.accent) });
                   }}
                   placeholder="Type a word or phrase…"
-                  className="w-full bg-transparent text-2xl font-medium text-slate-900 outline-none placeholder:text-slate-300"
+                  className="w-full resize-none overflow-hidden whitespace-pre-wrap break-words bg-transparent text-2xl font-medium text-slate-900 outline-none placeholder:text-slate-300"
+                  ref={(el) => {
+                    if (el) {
+                      el.style.height = "auto";
+                      el.style.height = el.scrollHeight + "px";
+                    }
+                  }}
                 />
-                <input
+                <textarea
                   value={line.karaoke}
+                  rows={1}
                   onChange={(e) => {
                     const v = e.target.value.replace(/[^a-zA-Z\s-]/g, "");
                     updateLine(line.id, { karaoke: v });
                   }}
                   placeholder="karaoke"
-                  className="w-full bg-transparent text-lg text-slate-400 outline-none placeholder:text-slate-300"
+                  className="w-full resize-none overflow-hidden whitespace-pre-wrap break-words bg-transparent text-lg text-slate-400 outline-none placeholder:text-slate-300"
+                  ref={(el) => {
+                    if (el) {
+                      el.style.height = "auto";
+                      el.style.height = el.scrollHeight + "px";
+                    }
+                  }}
                 />
               </div>
 
