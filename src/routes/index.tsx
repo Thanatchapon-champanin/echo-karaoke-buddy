@@ -114,7 +114,9 @@ function Index() {
               <div className="flex-1 space-y-1">
                 <input
                   value={line.text}
-                  onChange={(e) => updateLine(line.id, { text: e.target.value })}
+                  onChange={(e) =>
+                    updateLine(line.id, { text: e.target.value, karaoke: toKaraoke(e.target.value) })
+                  }
                   placeholder="Type a word or phrase…"
                   className="w-full bg-transparent text-2xl font-medium text-slate-900 outline-none placeholder:text-slate-300"
                 />
