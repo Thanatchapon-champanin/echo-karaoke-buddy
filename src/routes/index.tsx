@@ -97,7 +97,7 @@ function Index() {
                   className={`flex h-9 items-center justify-center rounded-full px-2.5 text-[10px] font-semibold text-white ${genderColors[line.gender]}`}
                   title={`${line.gender} · ${line.accent.toUpperCase()}`}
                 >
-                  {line.gender === "female" ? "F" : "M"} · {line.accent.toUpperCase()}
+                  {line.accent.toUpperCase()}
                 </div>
                 <button
                   onClick={() => removeLine(line.id)}
