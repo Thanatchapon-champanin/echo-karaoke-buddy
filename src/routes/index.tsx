@@ -144,7 +144,7 @@ function Index() {
         </div>
 
         <p className="mt-4 text-xs text-slate-400">
-          Each line shows a colored badge for the selected accent (pink = US, blue = USA) and gender controls the voice pitch.
+          Each line shows a colored badge for the selected gender (pink = Female, blue = Male) and accent controls the voice.
         </p>
       </div>
     </div>
