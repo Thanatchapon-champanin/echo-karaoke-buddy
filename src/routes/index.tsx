@@ -17,9 +17,9 @@ type Line = {
   accent: Accent;
 };
 
-const accentColors: Record<Accent, string> = {
-  us: "bg-pink-500",
-  usa: "bg-sky-400",
+const genderColors: Record<Gender, string> = {
+  female: "bg-pink-500",
+  male: "bg-sky-400",
 };
 
 function Index() {
