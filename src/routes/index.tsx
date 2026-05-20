@@ -140,7 +140,7 @@ function Index() {
           Speech eiei
         </h1>
 
-        <div className="max-h-[78vh] overflow-y-auto rounded-xl bg-white shadow-sm">
+        <div className="min-h-[70vh] max-h-[80vh] overflow-y-auto rounded-xl bg-white shadow-sm">
           {lines.map((line, i) => (
             <div
               key={line.id}
