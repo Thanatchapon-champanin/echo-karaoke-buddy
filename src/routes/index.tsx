@@ -178,65 +178,67 @@ function Index() {
                 >
                   <Play className="h-4 w-4 fill-current" />
                 </button>
-                <div className="relative">
-                  <button
-                    onClick={() => openEdit(line)}
-                    className={`flex h-9 items-center justify-center rounded-full px-2.5 text-[10px] font-semibold text-white transition hover:opacity-90 ${genderColors[line.gender]}`}
-                    title={`${line.gender} · ${line.accent.toUpperCase()}`}
-                  >
-                    {line.accent.toUpperCase()}
-                  </button>
-                  {editingLine === line.id && (
-                    <div className="absolute right-0 top-10 z-50 w-44 rounded-xl border border-slate-200 bg-white p-3 shadow-lg">
-                      <div className="mb-3 space-y-1">
-                        <p className="text-xs font-medium text-slate-500">Gender</p>
-                        <div className="flex gap-2">
-                          <button
-                            onClick={() => setEditGender("female")}
-                            className={`flex-1 rounded-full py-1 text-xs font-semibold text-white transition ${editGender === "female" ? "bg-pink-500" : "bg-pink-300"}`}
-                          >
-                            Female
-                          </button>
-                          <button
-                            onClick={() => setEditGender("male")}
-                            className={`flex-1 rounded-full py-1 text-xs font-semibold text-white transition ${editGender === "male" ? "bg-sky-400" : "bg-sky-300"}`}
-                          >
-                            Male
-                          </button>
-                        </div>
+                <Popover
+                  open={editingLine === line.id}
+                  onOpenChange={(o) => (o ? openEdit(line) : setEditingLine(null))}
+                >
+                  <PopoverTrigger asChild>
+                    <button
+                      className={`flex h-9 items-center justify-center rounded-full px-2.5 text-[10px] font-semibold text-white transition hover:opacity-90 ${genderColors[line.gender]}`}
+                      title={`${line.gender} · ${line.accent.toUpperCase()}`}
+                    >
+                      {line.accent.toUpperCase()}
+                    </button>
+                  </PopoverTrigger>
+                  <PopoverContent align="end" className="w-44 p-3">
+                    <div className="mb-3 space-y-1">
+                      <p className="text-xs font-medium text-slate-500">Gender</p>
+                      <div className="flex gap-2">
+                        <button
+                          onClick={() => setEditGender("female")}
+                          className={`flex-1 rounded-full py-1 text-xs font-semibold text-white transition ${editGender === "female" ? "bg-pink-500" : "bg-pink-300"}`}
+                        >
+                          Female
+                        </button>
+                        <button
+                          onClick={() => setEditGender("male")}
+                          className={`flex-1 rounded-full py-1 text-xs font-semibold text-white transition ${editGender === "male" ? "bg-sky-400" : "bg-sky-300"}`}
+                        >
+                          Male
+                        </button>
                       </div>
-                      <div className="mb-3 space-y-1">
-                        <p className="text-xs font-medium text-slate-500">Accent</p>
-                        <div className="flex gap-2">
-                          <button
-                            onClick={() => setEditAccent("us")}
-                            className={`flex-1 rounded-full py-1 text-xs font-semibold text-white transition ${editAccent === "us" ? "bg-blue-900" : "bg-blue-400"}`}
-                          >
-                            US
-                          </button>
-                          <button
-                            onClick={() => setEditAccent("usa")}
-                            className={`flex-1 rounded-full py-1 text-xs font-semibold text-white transition ${editAccent === "usa" ? "bg-blue-900" : "bg-blue-400"}`}
-                          >
-                            USA
-                          </button>
-                        </div>
-                      </div>
-                      <button
-                        onClick={() => saveEdit(line.id)}
-                        className="w-full rounded-full bg-slate-800 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-700"
-                      >
-                        Save
-                      </button>
-                      <button
-                        onClick={() => setEditingLine(null)}
-                        className="mt-2 w-full text-center text-[11px] text-slate-400 transition hover:text-slate-600"
-                      >
-                        Cancel
-                      </button>
                     </div>
-                  )}
-                </div>
+                    <div className="mb-3 space-y-1">
+                      <p className="text-xs font-medium text-slate-500">Accent</p>
+                      <div className="flex gap-2">
+                        <button
+                          onClick={() => setEditAccent("us")}
+                          className={`flex-1 rounded-full py-1 text-xs font-semibold text-white transition ${editAccent === "us" ? "bg-blue-900" : "bg-blue-400"}`}
+                        >
+                          US
+                        </button>
+                        <button
+                          onClick={() => setEditAccent("usa")}
+                          className={`flex-1 rounded-full py-1 text-xs font-semibold text-white transition ${editAccent === "usa" ? "bg-blue-900" : "bg-blue-400"}`}
+                        >
+                          USA
+                        </button>
+                      </div>
+                    </div>
+                    <button
+                      onClick={() => saveEdit(line.id)}
+                      className="w-full rounded-full bg-slate-800 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-700"
+                    >
+                      Save
+                    </button>
+                    <button
+                      onClick={() => setEditingLine(null)}
+                      className="mt-2 w-full text-center text-[11px] text-slate-400 transition hover:text-slate-600"
+                    >
+                      Cancel
+                    </button>
+                  </PopoverContent>
+                </Popover>
                 <button
                   onClick={() => removeLine(line.id)}
                   className="text-slate-300 transition hover:text-slate-500"
