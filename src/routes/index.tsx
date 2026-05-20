@@ -137,10 +137,10 @@ function Index() {
     <div className="min-h-screen bg-sky-50 px-6 py-10">
       <div className="mx-auto max-w-5xl">
         <h1 className="mb-8 text-5xl font-extrabold tracking-tight text-cyan-500">
-          Speech eiei
+          SpeakFlow
         </h1>
 
-        <div className="min-h-[70vh] max-h-[80vh] overflow-y-auto rounded-xl bg-white shadow-sm">
+        <div className="overflow-y-auto rounded-xl bg-white shadow-sm" style={{ minHeight: 'calc(70vh - 5cm)', maxHeight: 'calc(80vh - 5cm)' }}>
           {lines.map((line, i) => (
             <div
               key={line.id}
@@ -250,7 +250,7 @@ function Index() {
             </div>
           ))}
 
-          <div className="px-6 pb-5">
+          <div className="px-6 pb-12">
             <button
               onClick={addLine}
               className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-900 text-white transition hover:bg-blue-800"
