@@ -137,7 +137,7 @@ function Index() {
                   value={line.text}
                   onChange={(e) => {
                     const v = e.target.value.replace(/[^a-zA-Z\s'-]/g, "");
-                    updateLine(line.id, { text: v, karaoke: toKaraoke(v) });
+                    updateLine(line.id, { text: v, karaoke: toKaraoke(v, line.accent) });
                   }}
                   placeholder="Type a word or phrase…"
                   className="w-full bg-transparent text-2xl font-medium text-slate-900 outline-none placeholder:text-slate-300"
