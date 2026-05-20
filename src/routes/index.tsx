@@ -94,10 +94,10 @@ function Index() {
                   <Play className="h-4 w-4 fill-current" />
                 </button>
                 <div
-                  className={`flex h-9 w-9 items-center justify-center rounded-full text-[10px] font-semibold text-white ${genderColors[line.gender]}`}
+                  className={`flex h-9 items-center justify-center rounded-full px-2.5 text-[10px] font-semibold text-white ${genderColors[line.gender]}`}
                   title={`${line.gender} · ${line.accent.toUpperCase()}`}
                 >
-                  {line.gender === "female" ? "F" : "M"}
+                  {line.gender === "female" ? "F" : "M"} · {line.accent.toUpperCase()}
                 </div>
                 <button
                   onClick={() => removeLine(line.id)}
