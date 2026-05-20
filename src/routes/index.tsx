@@ -17,9 +17,9 @@ type Line = {
   accent: Accent;
 };
 
-const accentColors: Record<Accent, string> = {
-  us: "bg-pink-500",
-  usa: "bg-sky-400",
+const genderColors: Record<Gender, string> = {
+  female: "bg-pink-500",
+  male: "bg-sky-400",
 };
 
 function Index() {
@@ -94,10 +94,10 @@ function Index() {
                   <Play className="h-4 w-4 fill-current" />
                 </button>
                 <div
-                  className={`flex h-9 w-9 items-center justify-center rounded-full text-[10px] font-semibold text-white ${accentColors[line.accent]}`}
+                  className={`flex h-9 w-9 items-center justify-center rounded-full text-[10px] font-semibold text-white ${genderColors[line.gender]}`}
                   title={`${line.gender} · ${line.accent.toUpperCase()}`}
                 >
-                  {line.accent}
+                  {line.gender === "female" ? "F" : "M"}
                 </div>
                 <button
                   onClick={() => removeLine(line.id)}
@@ -124,7 +124,7 @@ function Index() {
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <button
             onClick={() => setGender((g) => (g === "female" ? "male" : "female"))}
-            className="rounded-full bg-blue-900 px-8 py-2.5 text-sm font-medium text-white transition hover:bg-blue-800"
+            className={`rounded-full px-8 py-2.5 text-sm font-medium text-white transition hover:opacity-90 ${genderColors[gender]}`}
           >
             {gender === "female" ? "Female" : "Male"}
           </button>
@@ -144,7 +144,7 @@ function Index() {
         </div>
 
         <p className="mt-4 text-xs text-slate-400">
-          Each line shows a colored badge for the selected accent (pink = US, blue = USA) and gender controls the voice pitch.
+          Each line shows a colored badge for the selected gender (pink = Female, blue = Male) and accent controls the voice.
         </p>
       </div>
     </div>
