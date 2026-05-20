@@ -161,12 +161,16 @@ function Index() {
                 >
                   <Play className="h-4 w-4 fill-current" />
                 </button>
-                <div
-                  className={`flex h-9 items-center justify-center rounded-full px-2.5 text-[10px] font-semibold text-white ${genderColors[line.gender]}`}
-                  title={`${line.gender} · ${line.accent.toUpperCase()}`}
+                <button
+                  onClick={() => {
+                    const next: Accent = line.accent === "us" ? "usa" : "us";
+                    updateLine(line.id, { accent: next, karaoke: toKaraoke(line.text, next) });
+                  }}
+                  className={`flex h-9 items-center justify-center rounded-full px-2.5 text-[10px] font-semibold text-white transition hover:opacity-90 ${genderColors[line.gender]}`}
+                  title={`${line.gender} · ${line.accent.toUpperCase()} (click to toggle accent)`}
                 >
                   {line.accent.toUpperCase()}
-                </div>
+                </button>
                 <button
                   onClick={() => removeLine(line.id)}
                   className="text-slate-300 transition hover:text-slate-500"
