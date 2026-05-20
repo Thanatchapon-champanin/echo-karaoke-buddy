@@ -22,6 +22,47 @@ const genderColors: Record<Gender, string> = {
   male: "bg-sky-400",
 };
 
+// Basic English -> Thai karaoke transliteration
+const digraphs: Record<string, string> = {
+  tch: "ช", sch: "ช",
+  ch: "ช", sh: "ช", th: "ธ", ph: "ฟ", wh: "ว", gh: "",
+  ck: "ค", ng: "ง", qu: "คว",
+  oo: "ู", ee: "ี", ea: "ี", ai: "เ-", ay: "เ-",
+  ou: "าว", ow: "าว", oa: "โ-", oe: "โ-",
+  ie: "ai", igh: "ai", au: "ออ", aw: "ออ",
+  oi: "ออย", oy: "ออย", er: "เออร์", ir: "เออร์", ur: "เออร์", or: "ออร์", ar: "าร์",
+};
+
+const singles: Record<string, string> = {
+  a: "แ", e: "เ", i: "ิ", o: "อ", u: "ะ",
+  b: "บ", c: "ค", d: "ด", f: "ฟ", g: "ก", h: "ฮ",
+  j: "จ", k: "ค", l: "ล", m: "ม", n: "น", p: "พ",
+  q: "ค", r: "ร", s: "ส", t: "ท", v: "ว", w: "ว",
+  x: "กซ์", y: "ย", z: "ซ",
+};
+
+function toKaraoke(input: string): string {
+  return input
+    .toLowerCase()
+    .split(/(\s+)/)
+    .map((word) => {
+      if (/^\s+$/.test(word)) return word;
+      let out = "";
+      let i = 0;
+      while (i < word.length) {
+        const c3 = word.slice(i, i + 3);
+        const c2 = word.slice(i, i + 2);
+        const c1 = word[i];
+        if (digraphs[c3]) { out += digraphs[c3]; i += 3; continue; }
+        if (digraphs[c2]) { out += digraphs[c2]; i += 2; continue; }
+        if (singles[c1]) { out += singles[c1]; }
+        i += 1;
+      }
+      return out;
+    })
+    .join("");
+}
+
 function Index() {
   const [lines, setLines] = useState<Line[]>([
     { id: "1", text: "Hello", karaoke: "hel-lor", gender: "female", accent: "us" },
