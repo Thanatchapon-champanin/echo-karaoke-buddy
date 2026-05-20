@@ -117,6 +117,21 @@ function Index() {
     window.speechSynthesis.speak(u);
   };
 
+  const [editingLine, setEditingLine] = useState<string | null>(null);
+  const [editGender, setEditGender] = useState<Gender>("female");
+  const [editAccent, setEditAccent] = useState<Accent>("us");
+
+  const openEdit = (line: Line) => {
+    setEditingLine(line.id);
+    setEditGender(line.gender);
+    setEditAccent(line.accent);
+  };
+
+  const saveEdit = (id: string) => {
+    updateLine(id, { gender: editGender, accent: editAccent, karaoke: toKaraoke(lines.find(l => l.id === id)?.text || "", editAccent) });
+    setEditingLine(null);
+  };
+
   return (
     <div className="min-h-screen bg-sky-50 px-6 py-10">
       <div className="mx-auto max-w-5xl">
