@@ -53,10 +53,34 @@ function syllabify(word: string): string {
   return chunks.filter(Boolean).join("-");
 }
 
-function toKaraoke(input: string): string {
+// Apply accent-specific spelling tweaks so the karaoke reflects pronunciation
+function applyAccent(word: string, accent: Accent): string {
+  let w = word.toLowerCase();
+  // shared simplifications
+  w = w.replace(/tion\b/g, "shun").replace(/sion\b/g, "zhun");
+  w = w.replace(/ph/g, "f").replace(/wr/g, "r").replace(/kn/g, "n");
+  w = w.replace(/gh\b/g, "").replace(/igh/g, "ai");
+  w = w.replace(/ck/g, "k").replace(/qu/g, "kw");
+  w = w.replace(/ee/g, "ee").replace(/oo/g, "oo");
+
+  if (accent === "usa") {
+    // exaggerated rhotic American
+    w = w.replace(/er\b/g, "urr").replace(/or\b/g, "orr").replace(/ar\b/g, "arr");
+    w = w.replace(/ar/g, "arr").replace(/water/g, "wadurr");
+    w = w.replace(/tt/g, "dd").replace(/t([aeiou])/g, "d$1");
+    w = w.replace(/a([^aeiou]|$)/g, "ae$1");
+  } else {
+    // standard US — softer
+    w = w.replace(/er\b/g, "er").replace(/or\b/g, "or").replace(/ar\b/g, "ar");
+    w = w.replace(/o([^aeiou]|$)/g, "ah$1");
+  }
+  return w;
+}
+
+function toKaraoke(input: string, accent: Accent = "us"): string {
   return input
     .split(/(\s+)/)
-    .map((part) => (/^\s+$/.test(part) ? part : syllabify(part)))
+    .map((part) => (/^\s+$/.test(part) ? part : syllabify(applyAccent(part, accent))))
     .join("");
 }
 
