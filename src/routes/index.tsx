@@ -164,22 +164,9 @@ function Index() {
                     }
                   }}
                 />
-                <textarea
-                  value={line.karaoke}
-                  rows={1}
-                  onChange={(e) => {
-                    const v = e.target.value.replace(/[^a-zA-Z\s-]/g, "");
-                    updateLine(line.id, { karaoke: v });
-                  }}
-                  placeholder="karaoke"
-                  className="w-full resize-none overflow-hidden whitespace-pre-wrap break-words bg-transparent text-lg text-slate-400 outline-none placeholder:text-slate-300"
-                  ref={(el) => {
-                    if (el) {
-                      el.style.height = "auto";
-                      el.style.height = el.scrollHeight + "px";
-                    }
-                  }}
-                />
+                <div className="w-full whitespace-pre-wrap break-words text-lg text-slate-400">
+                  {line.karaoke || "karaoke"}
+                </div>
               </div>
 
               <div className="flex items-center gap-3 pt-1">
