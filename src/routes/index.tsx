@@ -22,44 +22,41 @@ const genderColors: Record<Gender, string> = {
   male: "bg-sky-400",
 };
 
-// Basic English -> Thai karaoke transliteration
-const digraphs: Record<string, string> = {
-  tch: "ช", sch: "ช",
-  ch: "ช", sh: "ช", th: "ธ", ph: "ฟ", wh: "ว", gh: "",
-  ck: "ค", ng: "ง", qu: "คว",
-  oo: "ู", ee: "ี", ea: "ี", ai: "เ-", ay: "เ-",
-  ou: "าว", ow: "าว", oa: "โ-", oe: "โ-",
-  ie: "ai", igh: "ai", au: "ออ", aw: "ออ",
-  oi: "ออย", oy: "ออย", er: "เออร์", ir: "เออร์", ur: "เออร์", or: "ออร์", ar: "าร์",
-};
-
-const singles: Record<string, string> = {
-  a: "แ", e: "เ", i: "ิ", o: "อ", u: "ะ",
-  b: "บ", c: "ค", d: "ด", f: "ฟ", g: "ก", h: "ฮ",
-  j: "จ", k: "ค", l: "ล", m: "ม", n: "น", p: "พ",
-  q: "ค", r: "ร", s: "ส", t: "ท", v: "ว", w: "ว",
-  x: "กซ์", y: "ย", z: "ซ",
-};
+// Split an English word into syllable-like chunks separated by hyphens
+function syllabify(word: string): string {
+  const w = word.toLowerCase();
+  if (w.length <= 3) return w;
+  const vowels = "aeiouy";
+  const chunks: string[] = [];
+  let cur = "";
+  let seenVowel = false;
+  for (let i = 0; i < w.length; i++) {
+    const ch = w[i];
+    const isVowel = vowels.includes(ch);
+    cur += ch;
+    if (isVowel) seenVowel = true;
+    const next = w[i + 1];
+    const nextIsVowel = next ? vowels.includes(next) : false;
+    // break after a vowel when next starts a new consonant+vowel syllable
+    if (seenVowel && !isVowel && next && !nextIsVowel && w[i + 2] && vowels.includes(w[i + 2])) {
+      chunks.push(cur);
+      cur = "";
+      seenVowel = false;
+    } else if (seenVowel && isVowel && next && !nextIsVowel && w[i + 2] && vowels.includes(w[i + 2])) {
+      // vowel | consonant + vowel
+      chunks.push(cur);
+      cur = "";
+      seenVowel = false;
+    }
+  }
+  if (cur) chunks.push(cur);
+  return chunks.filter(Boolean).join("-");
+}
 
 function toKaraoke(input: string): string {
   return input
-    .toLowerCase()
     .split(/(\s+)/)
-    .map((word) => {
-      if (/^\s+$/.test(word)) return word;
-      let out = "";
-      let i = 0;
-      while (i < word.length) {
-        const c3 = word.slice(i, i + 3);
-        const c2 = word.slice(i, i + 2);
-        const c1 = word[i];
-        if (digraphs[c3]) { out += digraphs[c3]; i += 3; continue; }
-        if (digraphs[c2]) { out += digraphs[c2]; i += 2; continue; }
-        if (singles[c1]) { out += singles[c1]; }
-        i += 1;
-      }
-      return out;
-    })
+    .map((part) => (/^\s+$/.test(part) ? part : syllabify(part)))
     .join("");
 }
 
@@ -114,15 +111,19 @@ function Index() {
               <div className="flex-1 space-y-1">
                 <input
                   value={line.text}
-                  onChange={(e) =>
-                    updateLine(line.id, { text: e.target.value, karaoke: toKaraoke(e.target.value) })
-                  }
+                  onChange={(e) => {
+                    const v = e.target.value.replace(/[^a-zA-Z\s'-]/g, "");
+                    updateLine(line.id, { text: v, karaoke: toKaraoke(v) });
+                  }}
                   placeholder="Type a word or phrase…"
                   className="w-full bg-transparent text-2xl font-medium text-slate-900 outline-none placeholder:text-slate-300"
                 />
                 <input
                   value={line.karaoke}
-                  onChange={(e) => updateLine(line.id, { karaoke: e.target.value })}
+                  onChange={(e) => {
+                    const v = e.target.value.replace(/[^a-zA-Z\s-]/g, "");
+                    updateLine(line.id, { karaoke: v });
+                  }}
                   placeholder="karaoke"
                   className="w-full bg-transparent text-lg text-slate-400 outline-none placeholder:text-slate-300"
                 />
