@@ -124,7 +124,7 @@ function Index() {
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <button
             onClick={() => setGender((g) => (g === "female" ? "male" : "female"))}
-            className="rounded-full bg-blue-900 px-8 py-2.5 text-sm font-medium text-white transition hover:bg-blue-800"
+            className={`rounded-full px-8 py-2.5 text-sm font-medium text-white transition hover:opacity-90 ${genderColors[gender]}`}
           >
             {gender === "female" ? "Female" : "Male"}
           </button>
