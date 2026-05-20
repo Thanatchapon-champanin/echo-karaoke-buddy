@@ -111,15 +111,19 @@ function Index() {
               <div className="flex-1 space-y-1">
                 <input
                   value={line.text}
-                  onChange={(e) =>
-                    updateLine(line.id, { text: e.target.value, karaoke: toKaraoke(e.target.value) })
-                  }
+                  onChange={(e) => {
+                    const v = e.target.value.replace(/[^a-zA-Z\s'-]/g, "");
+                    updateLine(line.id, { text: v, karaoke: toKaraoke(v) });
+                  }}
                   placeholder="Type a word or phrase…"
                   className="w-full bg-transparent text-2xl font-medium text-slate-900 outline-none placeholder:text-slate-300"
                 />
                 <input
                   value={line.karaoke}
-                  onChange={(e) => updateLine(line.id, { karaoke: e.target.value })}
+                  onChange={(e) => {
+                    const v = e.target.value.replace(/[^a-zA-Z\s-]/g, "");
+                    updateLine(line.id, { karaoke: v });
+                  }}
                   placeholder="karaoke"
                   className="w-full bg-transparent text-lg text-slate-400 outline-none placeholder:text-slate-300"
                 />
