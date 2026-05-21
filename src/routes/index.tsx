@@ -156,7 +156,7 @@ function Index() {
           SpeakFlow
         </h1>
 
-        <div className="overflow-y-auto rounded-xl bg-white shadow-sm" style={{ minHeight: 'calc(70vh - 5cm)', maxHeight: 'calc(80vh - 5cm)' }}>
+        <div className="select-none overflow-y-auto rounded-xl bg-white shadow-sm" style={{ minHeight: 'calc(70vh - 5cm)', maxHeight: 'calc(80vh - 5cm)' }}>
           {lines.map((line, i) => (
             <div
               key={line.id}
