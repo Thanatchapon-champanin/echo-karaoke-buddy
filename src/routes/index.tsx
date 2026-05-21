@@ -87,8 +87,7 @@ function toKaraoke(input: string, accent: Accent = "us"): string {
 
 function Index() {
   const [lines, setLines] = useState<Line[]>([
-    { id: "1", text: "Hello", karaoke: "hel-lor", gender: "female", accent: "us" },
-    { id: "2", text: "Hello", karaoke: "hel-lor", gender: "male", accent: "usa" },
+    { id: "1", text: "", karaoke: "", gender: "female", accent: "us" },
   ]);
   const [gender, setGender] = useState<Gender>("female");
   const [accent, setAccent] = useState<Accent>("us");
@@ -100,6 +99,13 @@ function Index() {
     setLines((ls) => [
       ...ls,
       { id: crypto.randomUUID(), text: "", karaoke: "", gender, accent },
+    ]);
+
+  const insertLine = (index: number, line: Line) =>
+    setLines((ls) => [
+      ...ls.slice(0, index + 1),
+      { id: crypto.randomUUID(), text: "", karaoke: "", gender: line.gender, accent: line.accent },
+      ...ls.slice(index + 1),
     ]);
 
   const removeLine = (id: string) =>
@@ -166,7 +172,7 @@ function Index() {
                   }}
                 />
                 <div className="w-full whitespace-pre-wrap break-words text-lg text-slate-400">
-                  {line.karaoke || "karaoke"}
+                  {line.karaoke}
                 </div>
               </div>
 
@@ -177,6 +183,13 @@ function Index() {
                   aria-label="Play"
                 >
                   <Play className="h-4 w-4 fill-current" />
+                </button>
+                <button
+                  onClick={() => insertLine(i, line)}
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-200 text-slate-600 transition hover:bg-slate-300"
+                  aria-label="Insert line"
+                >
+                  <Plus className="h-4 w-4" />
                 </button>
                 <Popover
                   open={editingLine === line.id}
@@ -250,15 +263,6 @@ function Index() {
             </div>
           ))}
 
-          <div className="px-6 pb-12">
-            <button
-              onClick={addLine}
-              className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-900 text-white transition hover:bg-blue-800"
-              aria-label="Add line"
-            >
-              <Plus className="h-4 w-4" />
-            </button>
-          </div>
         </div>
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -276,10 +280,17 @@ function Index() {
           </button>
 
           <button
+            onClick={() => setLines([{ id: crypto.randomUUID(), text: "", karaoke: "", gender, accent }])}
+            className="rounded-full bg-slate-200 px-8 py-2.5 text-sm font-medium text-slate-900 transition hover:bg-slate-300"
+          >
+            Clear All
+          </button>
+
+          <button
             onClick={() => lines.forEach((l, i) => setTimeout(() => speak(l), i * 900))}
             className="ml-auto rounded-full bg-blue-900 px-8 py-2.5 text-sm font-medium text-white transition hover:bg-blue-800"
           >
-            speech
+            Speak All
           </button>
         </div>
 
