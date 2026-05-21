@@ -101,12 +101,22 @@ function Index() {
       { id: crypto.randomUUID(), text: "", karaoke: "", gender, accent },
     ]);
 
-  const insertLine = (index: number, line: Line) =>
-    setLines((ls) => [
-      ...ls.slice(0, index + 1),
-      { id: crypto.randomUUID(), text: "", karaoke: "", gender: line.gender, accent: line.accent },
-      ...ls.slice(index + 1),
-    ]);
+  const [draggingLineId, setDraggingLineId] = useState<string | null>(null);
+
+  const [dragOverLineId, setDragOverLineId] = useState<string | null>(null);
+
+  const moveLine = (sourceId: string, targetId: string) =>
+    setLines((ls) => {
+      const sourceIndex = ls.findIndex((l) => l.id === sourceId);
+      const targetIndex = ls.findIndex((l) => l.id === targetId);
+      if (sourceIndex === -1 || targetIndex === -1 || sourceId === targetId) return ls;
+      const next = ls.filter((l) => l.id !== sourceId);
+      const insertAt = sourceIndex < targetIndex
+        ? next.findIndex((l) => l.id === targetId) + 1
+        : next.findIndex((l) => l.id === targetId);
+      next.splice(insertAt, 0, ls[sourceIndex]);
+      return next;
+    });
 
   const removeLine = (id: string) =>
     setLines((ls) => ls.filter((l) => l.id !== id));
@@ -150,9 +160,26 @@ function Index() {
           {lines.map((line, i) => (
             <div
               key={line.id}
-              className={`flex items-start gap-4 px-6 py-5 ${
+              onDragOver={(event) => {
+                event.preventDefault();
+                setDragOverLineId(line.id);
+              }}
+              onDragEnter={(event) => {
+                event.preventDefault();
+                setDragOverLineId(line.id);
+              }}
+              onDragLeave={() => setDragOverLineId(null)}
+              onDrop={(event) => {
+                event.preventDefault();
+                const sourceId = event.dataTransfer.getData("text/plain");
+                if (sourceId) {
+                  moveLine(sourceId, line.id);
+                }
+                setDragOverLineId(null);
+              }}
+              className={`flex items-start gap-4 px-6 py-5 transition-all duration-150 ${
                 i !== lines.length - 1 ? "border-b border-slate-200" : ""
-              }`}
+              } ${dragOverLineId === line.id ? "bg-slate-100" : ""}`}
             >
               <div className="min-w-0 flex-1 space-y-1">
                 <textarea
@@ -183,13 +210,6 @@ function Index() {
                   aria-label="Play"
                 >
                   <Play className="h-4 w-4 fill-current" />
-                </button>
-                <button
-                  onClick={() => insertLine(i, line)}
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-200 text-slate-600 transition hover:bg-slate-300"
-                  aria-label="Insert line"
-                >
-                  <Plus className="h-4 w-4" />
                 </button>
                 <Popover
                   open={editingLine === line.id}
@@ -259,9 +279,35 @@ function Index() {
                 >
                   <X className="h-4 w-4" />
                 </button>
+                <button
+                  draggable
+                  onDragStart={(event) => {
+                    event.dataTransfer.setData("text/plain", line.id);
+                    event.dataTransfer.effectAllowed = "move";
+                    setDraggingLineId(line.id);
+                  }}
+                  onDragEnd={() => {
+                    setDraggingLineId(null);
+                    setDragOverLineId(null);
+                  }}
+                  className="flex h-10 cursor-grab items-center justify-center text-slate-300 transition hover:text-slate-500 ml-auto pr-0"
+                  aria-label="Drag handle"
+                >
+                  <span className="text-xl leading-none">||</span>
+                </button>
               </div>
             </div>
           ))}
+
+          <div className="px-6 pb-12">
+            <button
+              onClick={addLine}
+              className="mt-6 flex h-7 w-7 items-center justify-center rounded-full bg-blue-900 text-white transition hover:bg-blue-800"
+              aria-label="Add line"
+            >
+              <Plus className="h-4 w-4" />
+            </button>
+          </div>
 
         </div>
 
