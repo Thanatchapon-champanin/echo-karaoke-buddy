@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Play, Plus, X } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { BackendPanel } from "@/components/backend-panel";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -343,6 +344,8 @@ function Index() {
         <p className="mt-4 text-xs text-slate-400">
           Each line shows a colored badge for the selected gender (pink = Female, blue = Male) and accent controls the voice.
         </p>
+
+        <BackendPanel />
       </div>
     </div>
   );
